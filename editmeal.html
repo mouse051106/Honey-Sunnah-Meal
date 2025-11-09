@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Meal | Sunnah Meal</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header>
+  <h1>Edit Your Meal 🍯</h1>
+</header>
+
+<nav>
+        <a href="index.html">Home</a>
+        <a href="post.html">Posting</a>
+        <a href="menus.html">Menu Ideas</a>
+        <a href="weeklyplan.html">Weekly Plan</a>
+        <a href="login.html" id="signOutBtn">Sign Out</a>
+</nav>
+
+<main>
+  <div class="content-box">
+    <form id="editMealForm">
+      <div class="form-group">
+        <label for="mealTitle">Meal Title:</label>
+        <input type="text" id="mealTitle" name="mealTitle" required>
+      </div>
+      <div class="form-group">
+        <label for="mealNotes">Meal Time:</label>
+        <select id="mealNotes" name="mealNotes">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+        </select>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn">Save</button>
+        <button type="button" id="cancelBtn" class="btn btn-cancel">Cancel</button>
+      </div>
+</form>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 Honey Sunnah Meal | All Rights Reserved</p>
+</footer>
+
+<script src="weeklyplan.js"></script>
+</body>
+</html>

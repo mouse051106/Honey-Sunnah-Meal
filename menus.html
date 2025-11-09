@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu Ideas | Sunnah Meal</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+<header>
+    <h1>Sunnah Menu Ideas 🍯</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="post.html">Posting</a>
+    <a href="menus.html">Menu Ideas</a>
+    <a href="weeklyplan.html">Weekly Plan</a>
+    <a href="login.html">Sign Out</a>
+</nav>
+
+<main>
+    <div class="content-box">
+        <h2>Explore Sunnah Inspired Recipes</h2>
+        <input type="text" id="ingredient" placeholder="Enter sunnah ingredient (e.g. dates, honey, milk)" />
+        <button id="fetchRecipes">Find Recipes</button>
+        <br>
+        <p id="placeholderMsg">Please enter an ingredient to get recipes.</p>
+    </div>
+
+    <div id="recipe-list">
+        <template id="recipe-template">
+            <div class="recipe-card">
+                <img class="recipe-img" src="" alt="Recipe Image">
+                <h4 class="recipe-title"></h4>
+                <p class="need-ingredients"><strong>Ingredients Needed:</strong> <span></span></p>
+                <button class="weeklyBtn">Add to Weekly Plan</button>
+                <br>
+                <button class="reviewBtn">Add to Review Posting</button>
+            </div>
+        </template>
+    </div>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 Honey Sunnah Meal | All Rights Reserved</p>
+</footer>
+
+<script src="menus.js"></script>
+</body>
+</html>

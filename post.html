@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Posts | Sunnah Meal</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header>
+  <h1>Your Sunnah Meal Posts 🍯</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="post.html">Posting</a>
+  <a href="menus.html">Menu Ideas</a>
+  <a href="weeklyplan.html">Weekly Plan</a>
+  <a href="login.html">Sign Out</a>
+</nav>
+
+<main>
+  <div class="content-box">
+    <h2>My Posted Reviews</h2>
+
+    <div class="add-post">
+      <input type="text" id="postTitle" placeholder="Meal Name">
+      <textarea id="postReview" placeholder="Write your review here..."></textarea><br>
+      <button id="addPostBtn">Add Post</button>
+    </div>
+  </div>
+    <p id="noPostsMsg" style="display:none;">You haven't posted anything yet.</p>
+    <div id="postsContainer"></div>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 Honey Sunnah Meal | All Rights Reserved</p>
+</footer>
+
+<script src="post.js"></script>
+</body>
+</html>
