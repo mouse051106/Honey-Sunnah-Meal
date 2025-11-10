@@ -8,8 +8,11 @@ fetchBtn.addEventListener("click", async () => {
   recipeList.innerHTML = "<p>Loading recipes...</p>";
 
   try {
-    const res = await fetch(`https://api.spoonacular.com/recipes/findByIngredients?apiKey=ce8ca0a377fa45c09d4987e9db1e5529&ingredients=${ingredient}`);
+    const res = await fetch(
+      `https://api.spoonacular.com/recipes/findByIngredients?apiKey=ce8ca0a377fa45c09d4987e9db1e5529&ingredients=${ingredient}`
+    );
     if (!res.ok) throw new Error("Failed to fetch recipes");
+
     const data = await res.json();
 
     if (!data.length) {
@@ -19,32 +22,50 @@ fetchBtn.addEventListener("click", async () => {
 
     recipeList.innerHTML = "";
 
+
     data.forEach(recipe => {
       const haveIngredients = recipe.usedIngredients.map(i => i.name);
       const needIngredients = recipe.missedIngredients.map(i => i.name);
-      const allIngredients = [...haveIngredients, ...needIngredients];
 
       const card = document.createElement("div");
       card.classList.add("recipe-card");
+
       card.innerHTML = `
-        <img src="${recipe.image}" alt="${recipe.title}">
-        <h4>${recipe.title}</h4>
-        ${needIngredients.length ? `<p><strong>Ingredients Needed:</strong> ${needIngredients.join(", ")}</p>` : ''}
+        <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img">
+        <h4 class="recipe-title">${recipe.title}</h4>
+
+        ${
+          haveIngredients.length
+            ? `<p class="have-ingredients"><strong>Used Ingredients: </strong> ${haveIngredients.join(", ")}</p>`
+            : ""
+        }
+
+        ${
+          needIngredients.length
+            ? `<p class="need-ingredients"><strong>Missed Ingredients: </strong> ${needIngredients.join(", ")}</p>`
+            : ""
+        }
+
         <button class="weeklyBtn">Add to Weekly Plan</button>
         <button class="reviewBtn">Add to Review Posting</button>
       `;
 
-      card.querySelector(".weeklyBtn").addEventListener("click", () => addToWeeklyPlan(recipe.title, allIngredients));
-      card.querySelector(".reviewBtn").addEventListener("click", () => addToReview(recipe.title, allIngredients));
+      card.querySelector(".weeklyBtn").addEventListener("click", () => {
+        addToWeeklyPlan(recipe.title, [...haveIngredients, ...needIngredients]);
+      });
+
+      card.querySelector(".reviewBtn").addEventListener("click", () => {
+        addToReview(recipe.title);
+      });
 
       recipeList.appendChild(card);
     });
-
   } catch (err) {
     recipeList.innerHTML = `<p>Error fetching recipes: ${err.message}</p>`;
     console.error(err);
   }
 });
+
 
 function addToWeeklyPlan(title, ingredients) {
   const currentUser = localStorage.getItem("currentUser") || "Guest";
@@ -55,14 +76,13 @@ function addToWeeklyPlan(title, ingredients) {
     ingredients,
     notes: "",
     author: currentUser,
-    date: new Date().toLocaleString()
+    date: new Date().toLocaleString(),
   });
 
   localStorage.setItem("weeklyPlan", JSON.stringify(weeklyPlan));
-  alert(` "${title}" added to your Weekly Plan!`);
+  alert(`"${title}" added to your Weekly Plan!`);
   updateWeeklyPlanCount();
 }
-
 
 function addToReview(title) {
   const currentUser = localStorage.getItem("currentUser") || "Guest";
@@ -70,12 +90,11 @@ function addToReview(title) {
     title,
     review: "A Sunnah meal ...",
     author: currentUser,
-    date: new Date().toLocaleString()
+    date: new Date().toLocaleString(),
   };
   localStorage.setItem("draftPost", JSON.stringify(draftPost));
   window.location.href = "post.html";
 }
-
 
 document.getElementById("PostBtn")?.addEventListener("click", e => {
   e.preventDefault();
@@ -87,7 +106,8 @@ document.getElementById("PostBtnWeek")?.addEventListener("click", e => {
   window.location.href = "weeklyplan.html";
 });
 
+
 window.addEventListener("load", () => {
-  updatePostsCount();
-  updateWeeklyPlanCount();
+  updatePostsCount?.();
+  updateWeeklyPlanCount?.();
 });
